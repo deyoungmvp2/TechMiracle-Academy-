@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details | TechDeYoungMvp Academy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><a href="index.html">TechDeYoungMvp</a></div>
+    <div class="nav-links" id="auth-nav"></div>
+  </nav>
+
+  <section class="section" style="max-width: 800px; margin: auto; text-align: center;">
+    <div id="course-content" class="card" style="padding: 50px;">
+      <!-- Injected via JS -->
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="payment.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const courseId = parseInt(urlParams.get("id"));
+      const course = coursesData.find(c => c.id === courseId);
+      
+      if(!course) {
+        document.getElementById("course-content").innerHTML = `<h2>Course Not Found</h2>`;
+        return;
+      }
+
+      const user = getCurrentUser();
+      const hasAccess = user && user.enrolled && user.enrolled.includes(course.id);
+      
+      let btnText = course.price > 0 ? `Pay ₦${course.price.toLocaleString()} to Enroll` : "Enroll for Free";
+      let btnAction = `initiatePayment(${course.id}, '${course.title}', ${course.price})`;
+
+      if (hasAccess) {
+        btnText = "Continue Learning";
+        btnAction = `alert('Redirecting to LMS...')`;
+      }
+
+      document.getElementById("course-content").innerHTML = `
+        <h1 style="color: var(--primary-color); margin-bottom: 20px;">${course.title}</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 30px; color: var(--text-gray);">${course.desc}</p>
+        <div style="margin-bottom: 30px;">
+          <span class="price-tag">${course.price > 0 ? '₦'+course.price.toLocaleString() : 'FREE'}</span>
+          <br><br>
+          <span>👨‍🎓 ${course.students} Students Enrolled</span>
+        </div>
+        <button class="btn-neon" style="font-size: 1.2rem; padding: 15px 40px;" onclick="${btnAction}">${btnText}</button>
+      `;
+    });
+  </script>
+</body>
+</html>

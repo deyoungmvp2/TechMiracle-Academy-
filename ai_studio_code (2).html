@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | TechDeYoungMvp Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="logo"><a href="index.html">TechDeYoungMvp</a></div></nav>
+  
+  <div class="auth-container">
+    <h2>Create Account</h2>
+    <form id="registerForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" required placeholder="Emeka John">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" required placeholder="emeka@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit" class="btn-neon" style="width: 100%;">Register</button>
+      <p style="margin-top: 15px; text-align: center; color: var(--text-gray);">Already have an account? <a href="login.html" style="color: var(--primary-color);">Login</a></p>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      let users = JSON.parse(localStorage.getItem("users"));
+      if (users.find(u => u.email === email)) {
+        alert("Email already exists!"); return;
+      }
+
+      const newUser = { name, email, password, enrolled:[] };
+      users.push(newUser);
+      localStorage.setItem("users", JSON.stringify(users));
+      localStorage.setItem("currentUser", JSON.stringify(newUser));
+      
+      window.location.href = "dashboard-student.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard | TechDeYoungMvp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><a href="index.html">TechDeYoungMvp</a></div>
+    <div class="nav-links"><button class="btn-neon" onclick="logout()">Logout</button></div>
+  </nav>
+
+  <section class="section">
+    <div class="dashboard-header">
+      <h2 id="welcome-msg">Welcome, Student</h2>
+      <a href="courses.html" class="btn-neon">Browse More Courses</a>
+    </div>
+
+    <h3 style="margin-bottom: 20px; color: var(--primary-color);">My Learning Space</h3>
+    <div class="grid" id="my-courses-grid">
+      <!-- Injected via JS -->
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = getCurrentUser();
+      if (!user) { window.location.href = "login.html"; return; }
+      
+      document.getElementById("welcome-msg").innerText = `Welcome, ${user.name} 🚀`;
+      
+      const grid = document.getElementById("my-courses-grid");
+      if (!user.enrolled || user.enrolled.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-gray);">You haven't enrolled in any courses yet. <a href="courses.html" style="color:var(--primary-color);">Start learning today!</a></p>`;
+        return;
+      }
+
+      user.enrolled.forEach(courseId => {
+        const course = coursesData.find(c => c.id === courseId);
+        if(course) {
+          grid.innerHTML += `
+            <div class="card">
+              <h3>${course.title}</h3>
+              <p>Progress</p>
+              <div style="background:#333; height:8px; border-radius:5px; margin-bottom:15px;">
+                <div style="background:var(--primary-color); width: 35%; height:100%; border-radius:5px;"></div>
+              </div>
+              <button class="btn-neon" style="width:100%" onclick="alert('Opening module 1...')">Continue Learning</button>
+            </div>
+          `;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechDeYoungMvp Academy | Learn. Code. Dominate Tech.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">TechDeYoungMvp</div>
+    <div class="nav-links" id="auth-nav"></div>
+  </nav>
+
+  <section class="hero">
+    <h1><span class="typewriter-text"></span></h1>
+    <p>Join the #1 Nigerian platform to master tech skills. No fluff, just 100% practical knowledge. Build projects, get certified, and dominate the tech space globally.</p>
+    <div class="hero-btns">
+      <a href="#free-courses" class="btn-neon" style="background: transparent;">Explore Free Courses</a>
+      <a href="courses.html" class="btn-neon">Get Full Access ₦2,000</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat-item"><h3>10k+</h3><p>Nigerian Students</p></div>
+    <div class="stat-item"><h3>16</h3><p>Premium Courses</p></div>
+    <div class="stat-item"><h3>100%</h3><p>Practical</p></div>
+    <div class="stat-item"><h3>24/7</h3><p>Support</p></div>
+  </div>
+
+  <section id="free-courses" class="section">
+    <h2 class="section-title">Free Courses</h2>
+    <div class="grid" id="free-grid"></div>
+  </section>
+
+  <section id="paid-courses" class="section" style="background: #0f0f0f;">
+    <h2 class="section-title">Premium Access (₦2,000)</h2>
+    <div class="grid" id="paid-grid"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="grid">
+      <div class="card"><h3>🛠️ Practical Learning</h3><p>Build real-world projects that get you hired.</p></div>
+      <div class="card"><h3>👨‍🏫 Expert Instructors</h3><p>Learn from industry veterans.</p></div>
+      <div class="card"><h3>♾️ Lifetime Access</h3><p>Pay once, learn forever.</p></div>
+      <div class="card"><h3>🇳🇬 Naija Friendly</h3><p>Pay easily via Bank Transfer, USSD, or Card.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Student Success Stories</h2>
+    <div class="grid">
+      <div class="testimonial-card">
+        <p>"I paid ₦2,000 for the Ethical Hacking course and it changed my life. I now work as a freelance pentester!"</p>
+        <div class="user-info"><div class="avatar"></div><b>Chidi, Lagos</b></div>
+      </div>
+      <div class="testimonial-card">
+        <p>"The UI/UX Mastery is mind-blowing. Better than courses I bought for $100 abroad."</p>
+        <div class="user-info"><div class="avatar"></div><b>Amaka, Abuja</b></div>
+      </div>
+      <div class="testimonial-card">
+        <p>"I love the AI tools course. It helped me automate my content creation business entirely."</p>
+        <div class="user-info"><div class="avatar"></div><b>James, UK (Diaspora)</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">FAQ</h2>
+    <div style="max-width: 800px; margin: auto;">
+      <div class="faq-item"><div class="faq-question">How do I pay? <span>+</span></div><div class="faq-answer">We use Flutterwave. You can pay via Card, Bank Transfer, or USSD securely.</div></div>
+      <div class="faq-item"><div class="faq-question">Are the free courses really free? <span>+</span></div><div class="faq-answer">Yes, 100% free forever.</div></div>
+      <div class="faq-item"><div class="faq-question">Will I get a certificate? <span>+</span></div><div class="faq-answer">Yes, upon completion of premium courses.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>TechDeYoungMvp Academy</h2>
+    <p>Trusted by 500+ Nigerian Tech Learners</p>
+    <p>&copy; 2026 TechDeYoungMvp. All rights reserved.</p>
+  </footer>
+
+  <a href="https://wa.me/2348000000000?text=Hello%20TechDeYoungMvp%20Robot!%20I%20need%20help." class="whatsapp-float" target="_blank">💬</a>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCourses("free-grid", "free", 3);
+      renderCourses("paid-grid", "paid", 3);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Courses | TechDeYoungMvp Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><a href="index.html">TechDeYoungMvp</a></div>
+    <div class="nav-links" id="auth-nav"></div>
+  </nav>
+
+  <section class="section">
+    <h2 class="section-title">All Courses Library</h2>
+    <div class="grid" id="all-courses-grid"></div>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCourses("all-courses-grid", "all");
+    });
+  </script>
+</body>
+</html>
